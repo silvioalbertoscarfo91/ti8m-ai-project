@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: restaurant-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/restaurant}
+    username: ${SPRING_DATASOURCE_USERNAME:restaurant}
+    password: ${SPRING_DATASOURCE_PASSWORD:restaurant}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    # Menu seed ships as V3 before the tables seed (V2, a later task); allow the lower
+    # version to apply on databases that already ran V3.
+    out-of-order: true
+
+server:
+  port: 8080
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

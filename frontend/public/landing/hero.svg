@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f2937"/>
+      <stop offset="45%" stop-color="#854d0e"/>
+      <stop offset="100%" stop-color="#a16207"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <g fill="#171717" opacity="0.55">
+    <rect x="120" y="560" width="180" height="340"/>
+    <rect x="340" y="480" width="140" height="420"/>
+    <rect x="520" y="600" width="200" height="300"/>
+    <rect x="980" y="520" width="160" height="380"/>
+    <rect x="1180" y="600" width="220" height="300"/>
+  </g>
+  <circle cx="1280" cy="220" r="90" fill="#fde68a" opacity="0.85"/>
+  <text x="800" y="470" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="58" opacity="0.9">Terrazza — placeholder</text>
+</svg>

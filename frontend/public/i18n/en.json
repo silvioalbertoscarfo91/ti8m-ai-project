@@ -1,0 +1,151 @@
+{
+  "header": {
+    "brand": "Terrazza",
+    "tagline": "Rooftop dining · Bern",
+    "language": "Language",
+    "skipToContent": "Skip to main content"
+  },
+  "nav": {
+    "reserve": "Reserve a table",
+    "order": "Order"
+  },
+  "pages": {
+    "landing": {
+      "title": "Terrazza",
+      "subtitle": "Italian & international plates on the Loeb rooftop terrace.",
+      "placeholder": "Landing page — coming soon.",
+      "hero": {
+        "alt": "Bern rooftop terrace at dusk (placeholder image)",
+        "reserve": "Reserve a table",
+        "order": "Order"
+      },
+      "about": {
+        "heading": "About",
+        "body": "High above the rooftops of Bern, Terrazza serves seasonal Italian and international plates on the Loeb panorama terrace. An elegant setting, an easy pace, and a kitchen that lets the produce — and the view — speak for itself."
+      },
+      "gallery": {
+        "heading": "Gallery",
+        "alt1": "Antipasti plate (placeholder image)",
+        "alt2": "Rooftop terrace seating (placeholder image)",
+        "alt3": "Dessert selection (placeholder image)"
+      },
+      "hours": {
+        "heading": "Opening hours",
+        "lunchLabel": "Lunch",
+        "lunchDays": "Tue – Sun",
+        "lunchTime": "11:30 – 14:00",
+        "dinnerLabel": "Dinner",
+        "dinnerDays": "Tue – Sat",
+        "dinnerTime": "18:00 – 23:00",
+        "closed": "Monday closed"
+      },
+      "location": {
+        "heading": "Find us",
+        "address": "Loeb rooftop terrace, Spitalgasse 47–51, 3011 Bern",
+        "mapTitle": "Map showing Terrazza in central Bern"
+      },
+      "contact": {
+        "heading": "Contact",
+        "phoneLabel": "Phone",
+        "phone": "+41 31 000 00 00",
+        "emailLabel": "Email",
+        "email": "hello@terrazza.example"
+      }
+    },
+    "reserve": {
+      "title": "Reserve a table",
+      "placeholder": "Reservation flow — coming soon."
+    },
+    "order": {
+      "title": "Order",
+      "table": "Table {{table}}",
+      "manualTableLabel": "Table number",
+      "manualTablePlaceholder": "Enter your table number",
+      "cart": "Your order",
+      "cartEmpty": "Your cart is empty. Add a dish to start.",
+      "partyLabel": "Guests",
+      "notesLabel": "Notes (optional)",
+      "increase": "Add one {{name}}",
+      "decrease": "Remove one {{name}}",
+      "net": "Net",
+      "vat": "VAT (8.1%)",
+      "total": "Total",
+      "submit": "Place order",
+      "submitting": "Placing order…",
+      "confirmedTitle": "Order placed",
+      "orderNumber": "Order #{{id}}",
+      "invoiceTitle": "Invoice preview"
+    }
+  },
+  "order": {
+    "reservationReminder": "Just a friendly note — your table is reserved for the rest of your sitting. You're welcome to order again before then; if you'd like to stay longer, please check with our staff. Enjoy your meal!"
+  },
+  "reservation": {
+    "title": "Reserve a table",
+    "picker": {
+      "date": "Date",
+      "service": "Service",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "party": "Party size",
+      "duration": "Sitting length",
+      "minutes": "{{n}} min",
+      "findSlots": "Find tables",
+      "loading": "Checking availability…",
+      "slotsTitle": "Available times",
+      "noSlots": "No tables available for that selection. Try another date or sitting length.",
+      "tablesFree": "{{count}} free"
+    },
+    "form": {
+      "title": "Your details",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "email": "Email",
+      "phoneCountryCode": "Code",
+      "phoneNumber": "Phone number",
+      "submit": "Confirm reservation",
+      "submitting": "Confirming…",
+      "required": "This field is required.",
+      "invalidEmail": "Enter a valid email address.",
+      "invalidPhone": "Enter a valid phone number."
+    },
+    "callUs": {
+      "message": "For parties of 10 or more, please call us to book.",
+      "phone": "+41 31 000 00 00"
+    },
+    "confirmation": {
+      "title": "Reservation confirmed",
+      "reference": "Reference",
+      "table": "Table {{n}}",
+      "guests": "{{n}} guests",
+      "ics": "Download calendar (.ics)",
+      "gcal": "Add to Google Calendar",
+      "loadError": "We couldn't load that reservation."
+    },
+    "gcal": {
+      "title": "Reservation at Terrazza",
+      "location": "Terrazza — Loeb rooftop terrace, Bern",
+      "details": "Table reservation for {{party}} at Terrazza."
+    }
+  },
+  "menu": {
+    "title": "Menu",
+    "loading": "Loading the menu…",
+    "categories": {
+      "STARTER": "Starters",
+      "MAIN": "Mains",
+      "DESSERT": "Desserts",
+      "DRINK": "Drinks",
+      "KIDS": "Kids"
+    }
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "PARTY_TOO_LARGE": "For parties of 10 or more, please call the restaurant.",
+    "SLOT_FULL": "That time slot is no longer available. Please pick another.",
+    "INVALID_DURATION": "That sitting length isn't available for this service.",
+    "VALIDATION_ERROR": "Please check the highlighted fields and try again.",
+    "ITEM_UNAVAILABLE": "One of your items is no longer available.",
+    "EMPTY_ORDER": "Your order is empty. Add an item to continue."
+  }
+}
