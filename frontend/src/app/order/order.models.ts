@@ -5,10 +5,23 @@ export interface OrderItemRequest {
   quantity: number;
 }
 
-export interface CreateOrderRequest {
+/** Request for `POST /api/orders/session` (task 02 contract). `tableId` is the printed number. */
+export interface OpenSessionRequest {
   tableId: number;
-  reservationPublicId?: string;
-  partySize: number;
+  code: string;
+}
+
+/** Opened ordering session returned by `POST /api/orders/session`. */
+export interface OrderSession {
+  reservationPublicId: string;
+  tableNumber: number;
+  /** ISO-8601 with offset; the session is valid until this instant (slot end). */
+  validUntil: string;
+}
+
+export interface CreateOrderRequest {
+  /** The validated dining session; table + party size are derived from it on the BE (task 03). */
+  reservationPublicId: string;
   items: OrderItemRequest[];
   notes?: string;
 }

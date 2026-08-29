@@ -1,0 +1,19 @@
+    <section class="mx-auto max-w-6xl px-4 py-12 sm:px-6" *transloco="let t">
+      <h1 class="text-3xl font-semibold text-ink sm:text-4xl">{{ t('menu.title') }}</h1>
+
+      @switch (state()) {
+        @case ('loading') {
+          <p class="mt-8 text-sm uppercase tracking-[0.18em] text-ink-soft">{{ t('menu.loading') }}</p>
+        }
+        @case ('error') {
+          <p role="alert" class="mt-8 rounded-md border border-line bg-muted p-4 text-ink">
+            {{ t(errorKey()) }}
+          </p>
+        }
+        @case ('loaded') {
+          <div class="mt-10">
+            <app-menu-grid [items]="items()" />
+          </div>
+        }
+      }
+    </section>

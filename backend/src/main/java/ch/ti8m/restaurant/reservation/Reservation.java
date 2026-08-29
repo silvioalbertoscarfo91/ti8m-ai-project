@@ -53,6 +53,10 @@ public class Reservation {
     @Column(name = "party_size", nullable = false)
     private int partySize;
 
+    /** Server-generated 4-digit code (leading zeros preserved). Unlocks ordering with the table. */
+    @Column(length = 4)
+    private String code;
+
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "table_id", nullable = false)
     private RestaurantTable table;

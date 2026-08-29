@@ -6,8 +6,7 @@ import ch.ti8m.restaurant.menu.DishRepository;
 import ch.ti8m.restaurant.order.CreateOrderRequest.OrderItemRequest;
 import ch.ti8m.restaurant.reservation.Reservation;
 import ch.ti8m.restaurant.reservation.ReservationRepository;
-import ch.ti8m.restaurant.table.RestaurantTable;
-import ch.ti8m.restaurant.table.RestaurantTableRepository;
+import java.time.Clock;
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -20,25 +19,25 @@ import org.springframework.transaction.annotation.Transactional;
 public class OrderService {
 
     private final DishRepository dishRepository;
-    private final RestaurantTableRepository tableRepository;
     private final ReservationRepository reservationRepository;
     private final OrderRepository orderRepository;
     private final PricingCalculator pricingCalculator;
     private final ReminderPolicy reminderPolicy;
+    private final Clock clock;
 
     public OrderService(
             DishRepository dishRepository,
-            RestaurantTableRepository tableRepository,
             ReservationRepository reservationRepository,
             OrderRepository orderRepository,
             PricingCalculator pricingCalculator,
-            ReminderPolicy reminderPolicy) {
+            ReminderPolicy reminderPolicy,
+            Clock clock) {
         this.dishRepository = dishRepository;
-        this.tableRepository = tableRepository;
         this.reservationRepository = reservationRepository;
         this.orderRepository = orderRepository;
         this.pricingCalculator = pricingCalculator;
         this.reminderPolicy = reminderPolicy;
+        this.clock = clock;
     }
 
     @Transactional
@@ -47,11 +46,11 @@ public class OrderService {
             throw new EmptyOrderException("An order must contain at least one item");
         }
 
-        RestaurantTable table = tableRepository
-                .findById(request.tableId())
-                .orElseThrow(() -> new NotFoundException("Table " + request.tableId() + " not found"));
+        // Single clock read per request so validation, reminder and invoice agree.
+        Instant now = clock.instant();
 
-        Reservation reservation = resolveReservation(request.reservationPublicId());
+        // The order attaches to an active dining session; table + party size come from the reservation.
+        Reservation reservation = resolveActiveReservation(request.reservationPublicId(), now);
 
         // Merge duplicate dishIds, preserving first-seen order.
         Map<Long, Integer> quantityByDish = new LinkedHashMap<>();
@@ -64,10 +63,10 @@ public class OrderService {
 
         FoodOrder order = new FoodOrder();
         order.setPublicId(UUID.randomUUID());
-        order.setTable(table);
+        order.setTable(reservation.getTable());
         order.setReservation(reservation);
-        order.setPartySize(request.partySize());
-        order.setStatus("PLACED");
+        order.setPartySize(reservation.getPartySize());
+        order.setStatus(OrderStatus.ORDERED);
         order.setNotes(request.notes());
 
         long total = 0;
@@ -96,7 +95,7 @@ public class OrderService {
         order.setVatCents(vat);
 
         FoodOrder saved = orderRepository.save(order);
-        return toDto(saved, reminderFor(saved, Instant.now()));
+        return toDto(saved, reminderFor(saved, now));
     }
 
     @Transactional(readOnly = true)
@@ -104,17 +103,24 @@ public class OrderService {
         FoodOrder order = orderRepository
                 .findByPublicId(publicId)
                 .orElseThrow(() -> new NotFoundException("Order " + publicId + " not found"));
-        return toDto(order, reminderFor(order, Instant.now()));
+        return toDto(order, reminderFor(order, clock.instant()));
     }
 
-    private Reservation resolveReservation(String reservationPublicId) {
-        if (reservationPublicId == null || reservationPublicId.isBlank()) {
-            return null;
+    private Reservation resolveActiveReservation(String reservationPublicId, Instant now) {
+        UUID id;
+        try {
+            id = UUID.fromString(reservationPublicId);
+        } catch (IllegalArgumentException malformed) {
+            throw new NotFoundException("Reservation " + reservationPublicId + " not found");
         }
-        UUID id = UUID.fromString(reservationPublicId);
-        return reservationRepository
+        Reservation reservation = reservationRepository
                 .findByPublicId(id)
                 .orElseThrow(() -> new NotFoundException("Reservation " + id + " not found"));
+        if (!"CONFIRMED".equals(reservation.getStatus())
+                || !OrderSessionService.inWindow(reservation, now)) {
+            throw new ReservationExpiredException("This reservation is not active right now.");
+        }
+        return reservation;
     }
 
     private String reminderFor(FoodOrder order, Instant now) {
@@ -140,7 +146,7 @@ public class OrderService {
         return new OrderDto(
                 order.getId(),
                 order.getPublicId().toString(),
-                order.getStatus(),
+                order.getStatus().name(),
                 lines,
                 order.getTotalCents(),
                 order.getNetCents(),

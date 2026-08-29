@@ -1,0 +1,18 @@
+    <div *transloco="let t" class="mx-auto flex max-w-5xl flex-col gap-6 p-6">
+      <h1 class="text-3xl text-ink">{{ t('orders.title') }}</h1>
+
+      <app-filter-bar (scopeChange)="onScopeChange($event)" />
+      <app-order-status-filter (statusesChange)="onStatusesChange($event)" />
+
+      @if (loading() && orders().length === 0) {
+        <p class="text-sm text-ink-soft">{{ t('common.loading') }}</p>
+      } @else if (orders().length === 0) {
+        <p class="text-sm text-ink-soft">{{ t('orders.empty') }}</p>
+      } @else {
+        <div class="grid gap-4 md:grid-cols-2">
+          @for (order of orders(); track order.id) {
+            <app-order-card [order]="order" (advance)="onAdvance(order.id, $event)" />
+          }
+        </div>
+      }
+    </div>

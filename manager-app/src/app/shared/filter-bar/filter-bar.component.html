@@ -1,0 +1,74 @@
+    <section
+      *transloco="let t"
+      class="flex flex-wrap items-end gap-4 rounded-lg border border-line bg-surface p-4"
+      [attr.aria-label]="t('filter.title')"
+    >
+      <label class="flex flex-col gap-1 text-sm">
+        <span class="font-medium">{{ t('filter.date') }}</span>
+        <input
+          type="date"
+          [ngModel]="date()"
+          (ngModelChange)="onDate($event)"
+          class="rounded-md border border-line px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+        />
+      </label>
+
+      <fieldset class="flex flex-col gap-1 text-sm">
+        <legend class="font-medium">{{ t('filter.service') }}</legend>
+        <div class="flex gap-2" role="group">
+          <button
+            type="button"
+            (click)="selectService('LUNCH')"
+            [attr.aria-pressed]="service() === 'LUNCH'"
+            class="rounded-md border px-3 py-2"
+            [class.border-gold]="service() === 'LUNCH'"
+            [class.bg-muted]="service() === 'LUNCH'"
+            [class.border-line]="service() !== 'LUNCH'"
+          >
+            {{ t('filter.lunch') }}
+          </button>
+          <button
+            type="button"
+            (click)="selectService('DINNER')"
+            [attr.aria-pressed]="service() === 'DINNER'"
+            class="rounded-md border px-3 py-2"
+            [class.border-gold]="service() === 'DINNER'"
+            [class.bg-muted]="service() === 'DINNER'"
+            [class.border-line]="service() !== 'DINNER'"
+          >
+            {{ t('filter.dinner') }}
+          </button>
+          <button
+            type="button"
+            (click)="selectService(null)"
+            [attr.aria-pressed]="service() === null"
+            class="rounded-md border px-3 py-2"
+            [class.border-gold]="service() === null"
+            [class.bg-muted]="service() === null"
+            [class.border-line]="service() !== null"
+          >
+            {{ t('filter.custom') }}
+          </button>
+        </div>
+      </fieldset>
+
+      <label class="flex flex-col gap-1 text-sm">
+        <span class="font-medium">{{ t('filter.from') }}</span>
+        <input
+          type="time"
+          [ngModel]="from()"
+          (ngModelChange)="onFrom($event)"
+          class="rounded-md border border-line px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+        />
+      </label>
+
+      <label class="flex flex-col gap-1 text-sm">
+        <span class="font-medium">{{ t('filter.to') }}</span>
+        <input
+          type="time"
+          [ngModel]="to()"
+          (ngModelChange)="onTo($event)"
+          class="rounded-md border border-line px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+        />
+      </label>
+    </section>

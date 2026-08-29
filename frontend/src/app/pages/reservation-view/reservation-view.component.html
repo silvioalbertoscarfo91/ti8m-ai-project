@@ -1,0 +1,14 @@
+    <section class="mx-auto max-w-2xl px-4 py-12 sm:px-6" *transloco="let t">
+      <h1 class="text-3xl font-semibold text-ink sm:text-4xl">{{ t('reservation.title') }}</h1>
+      @switch (state()) {
+        @case ('loading') {
+          <p class="mt-8 text-sm text-ink-soft">{{ t('reservation.picker.loading') }}</p>
+        }
+        @case ('error') {
+          <p role="alert" class="mt-8 rounded-md border border-line bg-muted p-4">{{ t(errorKey()) }}</p>
+        }
+        @case ('loaded') {
+          <div class="mt-8"><app-reservation-confirmation [reservation]="confirmation()!" /></div>
+        }
+      }
+    </section>

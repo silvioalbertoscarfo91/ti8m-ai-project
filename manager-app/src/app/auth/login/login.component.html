@@ -1,0 +1,38 @@
+    <main *transloco="let t" class="mx-auto flex min-h-dvh max-w-sm flex-col justify-center px-6">
+      <h1 class="mb-1 text-3xl text-ink">{{ t('login.title') }}</h1>
+      <p class="mb-8 text-sm text-ink-soft">{{ t('login.subtitle') }}</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4" novalidate>
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-medium">{{ t('login.email') }}</span>
+          <input
+            type="email"
+            formControlName="email"
+            autocomplete="username"
+            class="rounded-md border border-line px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          />
+        </label>
+
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-medium">{{ t('login.password') }}</span>
+          <input
+            type="password"
+            formControlName="password"
+            autocomplete="current-password"
+            class="rounded-md border border-line px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          />
+        </label>
+
+        @if (errorKey(); as key) {
+          <p role="alert" class="text-sm text-danger">{{ t(key) }}</p>
+        }
+
+        <button
+          type="submit"
+          [disabled]="form.invalid || loading()"
+          class="mt-2 rounded-md bg-ink px-4 py-2 text-surface disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+        >
+          {{ loading() ? t('login.submitting') : t('login.submit') }}
+        </button>
+      </form>
+    </main>

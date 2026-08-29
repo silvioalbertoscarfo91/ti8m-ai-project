@@ -1,0 +1,22 @@
+    <div *transloco="let t" class="mx-auto flex max-w-5xl flex-col gap-6 p-6">
+      <h1 class="text-3xl text-ink">{{ t('reservations.title') }}</h1>
+
+      <app-filter-bar (scopeChange)="onScopeChange($event)" />
+
+      <div class="grid gap-4 md:grid-cols-2">
+        <app-free-tables-panel [scope]="scope()" />
+        <app-walk-in-finder [scope]="scope()" />
+      </div>
+
+      @if (loading() && groups().length === 0) {
+        <p class="text-sm text-ink-soft">{{ t('common.loading') }}</p>
+      } @else if (groups().length === 0) {
+        <p class="text-sm text-ink-soft">{{ t('reservations.empty') }}</p>
+      } @else {
+        <div class="grid gap-4 md:grid-cols-2">
+          @for (group of groups(); track group.tableId) {
+            <app-table-group [group]="group" />
+          }
+        </div>
+      }
+    </div>

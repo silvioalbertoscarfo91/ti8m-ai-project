@@ -1,0 +1,58 @@
+    <section *transloco="let t" class="flex flex-col gap-3 rounded-lg border border-line bg-surface p-4">
+      <h3 class="text-lg">{{ t('walkIn.title') }}</h3>
+
+      <form (ngSubmit)="search()" class="flex flex-wrap items-end gap-3">
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-medium">{{ t('walkIn.partySize') }}</span>
+          <input
+            type="number"
+            min="1"
+            [(ngModel)]="partySize"
+            name="partySize"
+            class="w-24 rounded-md border border-line px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          />
+        </label>
+        <label class="flex flex-col gap-1 text-sm">
+          <span class="font-medium">{{ t('walkIn.time') }}</span>
+          <input
+            type="time"
+            [(ngModel)]="time"
+            name="time"
+            class="rounded-md border border-line px-3 py-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+          />
+        </label>
+        <button
+          type="submit"
+          class="rounded-md bg-ink px-4 py-2 text-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+        >
+          {{ t('walkIn.find') }}
+        </button>
+      </form>
+
+      @if (searched()) {
+        @if (loading()) {
+          <p class="text-sm text-ink-soft">{{ t('common.loading') }}</p>
+        } @else if (tables().length === 0) {
+          <p class="text-sm text-ink-soft">{{ t('walkIn.none') }}</p>
+        } @else {
+          <ul class="flex flex-col gap-2">
+            @for (table of tables(); track table.tableId) {
+              <li class="rounded-md border border-line p-3 text-sm">
+                <span class="font-medium">
+                  {{ t('reservations.tableHeader', {
+                    number: table.tableNumber,
+                    capacity: table.capacity,
+                    area: table.area
+                  }) }}
+                </span>
+                <span class="ml-2 text-ink-soft">
+                  @for (gap of table.freeGaps; track gap.from) {
+                    <span class="mr-2 font-mono">{{ fmt(gap.from) }}–{{ fmt(gap.to) }}</span>
+                  }
+                </span>
+              </li>
+            }
+          </ul>
+        }
+      }
+    </section>

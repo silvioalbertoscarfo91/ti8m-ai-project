@@ -44,6 +44,8 @@ export interface ReservationConfirmation {
   slotStart: string;
   durationMinutes: number;
   tableNumber: number;
+  /** Server-generated 4-digit ordering code (leading zeros preserved), e.g. "0042". */
+  code: string;
   status: 'CONFIRMED';
 }
 

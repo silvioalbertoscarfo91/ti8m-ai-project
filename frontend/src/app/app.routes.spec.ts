@@ -28,12 +28,13 @@ describe('routes', () => {
     expect(harness.routeNativeElement?.textContent).toContain('Reserve a table');
   });
 
-  it('navigates to the order page at "/order" and reads ?table=N', async () => {
+  it('navigates to the order page at "/order" and prefills the table from ?table=N', async () => {
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/order?table=12');
     expect(TestBed.inject(Router).url).toBe('/order?table=12');
-    const text = harness.routeNativeElement?.textContent ?? '';
-    expect(text).toContain('Order');
-    expect(text).toContain('Table 12');
+    const el = harness.routeNativeElement as HTMLElement;
+    // With no session, the order route shows the table+code dialog with the table prefilled.
+    expect(el.querySelector('[data-testid="session-dialog"]')).not.toBeNull();
+    expect((el.querySelector('[data-testid="session-table"]') as HTMLInputElement).value).toBe('12');
   });
 });

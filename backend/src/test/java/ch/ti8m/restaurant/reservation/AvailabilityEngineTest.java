@@ -52,10 +52,10 @@ class AvailabilityEngineTest {
         List<AvailableSlot> slots =
                 engine.availableSlots(summerDate, ServicePeriod.LUNCH, 2, 60, List.of(), tables, twoDaysBefore);
 
-        // 11:30 .. 13:00 inclusive, step 15 (13:00 + 60 = 14:00 = close) -> 7 slots.
-        assertThat(slots).hasSize(7);
+        // 11:30 .. 16:00 inclusive, step 15 (16:00 + 60 = 17:00 = close) -> 19 slots.
+        assertThat(slots).hasSize(19);
         assertThat(slots.getFirst().slotStart()).isEqualTo(at(summerDate, 11, 30));
-        assertThat(slots.getLast().slotStart()).isEqualTo(at(summerDate, 13, 0));
+        assertThat(slots.getLast().slotStart()).isEqualTo(at(summerDate, 16, 0));
     }
 
     @Test

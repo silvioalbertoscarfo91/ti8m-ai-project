@@ -8,7 +8,7 @@ import java.util.Set;
  * may choose. All times are wall-clock times in the restaurant's business zone.
  */
 public enum ServicePeriod {
-    LUNCH(LocalTime.of(11, 30), LocalTime.of(14, 0), 15, Set.of(30, 45, 60)),
+    LUNCH(LocalTime.of(11, 30), LocalTime.of(17, 0), 15, Set.of(30, 45, 60)),
     DINNER(LocalTime.of(18, 0), LocalTime.of(23, 0), 30, Set.of(60, 90));
 
     private final LocalTime start;

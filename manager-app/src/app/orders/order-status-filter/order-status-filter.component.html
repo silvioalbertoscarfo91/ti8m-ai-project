@@ -1,0 +1,33 @@
+    <section
+      *transloco="let t"
+      class="flex flex-wrap items-center gap-2 rounded-lg border border-line bg-surface p-4"
+      [attr.aria-label]="t('orders.filterTitle')"
+    >
+      <button
+        type="button"
+        (click)="selectActive()"
+        [attr.aria-pressed]="active()"
+        class="rounded-md border px-3 py-1.5 text-sm"
+        [class.border-gold]="active()"
+        [class.bg-muted]="active()"
+        [class.border-line]="!active()"
+      >
+        {{ t('orders.active') }}
+      </button>
+
+      <span class="mx-1 h-5 w-px bg-line" aria-hidden="true"></span>
+
+      @for (status of allStatuses; track status) {
+        <button
+          type="button"
+          (click)="toggle(status)"
+          [attr.aria-pressed]="!active() && selected().has(status)"
+          class="rounded-md border px-3 py-1.5 text-sm"
+          [class.border-gold]="!active() && selected().has(status)"
+          [class.bg-muted]="!active() && selected().has(status)"
+          [class.border-line]="active() || !selected().has(status)"
+        >
+          {{ t('status.' + status) }}
+        </button>
+      }
+    </section>

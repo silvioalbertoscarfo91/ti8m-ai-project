@@ -1,0 +1,86 @@
+{
+  "shell": {
+    "brand": "Terrazza Manager",
+    "primaryNav": "Primary navigation",
+    "reservations": "Reservations",
+    "orders": "Orders",
+    "language": "Language",
+    "logout": "Log out",
+    "skipToContent": "Skip to main content",
+    "lang": {
+      "en": "English"
+    }
+  },
+  "common": {
+    "loading": "Loading…"
+  },
+  "login": {
+    "title": "Manager sign in",
+    "subtitle": "Staff and managers only.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…"
+  },
+  "filter": {
+    "title": "Filter",
+    "date": "Date",
+    "service": "Service",
+    "lunch": "Lunch",
+    "dinner": "Dinner",
+    "custom": "Custom",
+    "from": "From",
+    "to": "To"
+  },
+  "status": {
+    "ORDERED": "Ordered",
+    "PREPARING": "Preparing",
+    "DELIVERED": "Delivered",
+    "CANCELLED": "Cancelled",
+    "CONFIRMED": "Confirmed"
+  },
+  "reservations": {
+    "title": "Reservations",
+    "empty": "No reservations for this selection.",
+    "emptyTable": "No reservations — table is free.",
+    "tableHeader": "Table {{number}} · {{capacity}} seats · {{area}}",
+    "party": "{{n}} guests",
+    "code": "Code {{code}}"
+  },
+  "freeTables": {
+    "show": "Show free tables",
+    "hide": "Hide free tables",
+    "none": "No free tables for this selection.",
+    "noGaps": "No open gaps."
+  },
+  "walkIn": {
+    "title": "Seat a walk-in",
+    "partySize": "Party size",
+    "time": "Time",
+    "find": "Find tables",
+    "none": "No matching free tables."
+  },
+  "orders": {
+    "title": "Orders",
+    "filterTitle": "Order status filter",
+    "active": "Active",
+    "empty": "No orders for this selection.",
+    "table": "Table {{number}}",
+    "placedAt": "Placed {{at}}",
+    "reservationRef": "Reservation · {{name}} ({{code}})",
+    "net": "Net",
+    "vat": "VAT",
+    "total": "Total",
+    "notes": "Notes: {{notes}}",
+    "advanceTo": "Mark {{status}}"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "ILLEGAL_STATUS_TRANSITION": "That status change isn't allowed.",
+    "VALIDATION_ERROR": "Please check the highlighted fields and try again.",
+    "INVALID_CREDENTIALS": "Wrong email or password.",
+    "NOT_FOUND": "Not found.",
+    "UNAUTHORIZED": "Your session has expired. Please sign in again.",
+    "FORBIDDEN": "You don't have permission to do that."
+  }
+}

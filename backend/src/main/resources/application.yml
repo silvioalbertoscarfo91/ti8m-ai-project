@@ -1,6 +1,8 @@
 spring:
   application:
     name: restaurant-backend
+  profiles:
+    active: dev
   datasource:
     url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/restaurant}
     username: ${SPRING_DATASOURCE_USERNAME:restaurant}
@@ -15,6 +17,14 @@ spring:
     # Menu seed ships as V3 before the tables seed (V2, a later task); allow the lower
     # version to apply on databases that already ran V3.
     out-of-order: true
+
+manager:
+  jwt:
+    # Dev defaults; override via env in production. HS256 requires >= 32 bytes.
+    secret: ${MANAGER_JWT_SECRET:dev-secret-change-me-please-32-bytes-minimum-length!!}
+    expiry-seconds: ${MANAGER_JWT_EXPIRY_SECONDS:28800}
+  dev-seed:
+    password: ${MANAGER_DEV_SEED_PASSWORD:manager123}
 
 server:
   port: 8080

@@ -15,7 +15,9 @@ public class IcsBuilder {
         String start = UTC_BASIC.format(reservation.getReservedAt());
         String end =
                 UTC_BASIC.format(reservation.getReservedAt().plusSeconds(reservation.getDurationMinutes() * 60L));
-        String summary = "Reservation at NIDO — table " + reservation.getTable().getNumber();
+        String code = reservation.getCode();
+        String summary =
+                "Reservation at NIDO — table " + reservation.getTable().getNumber() + " (code " + code + ")";
 
         return String.join(
                 "\r\n",
@@ -30,7 +32,8 @@ public class IcsBuilder {
                 "DTSTART:" + start,
                 "DTEND:" + end,
                 "SUMMARY:" + summary,
-                "DESCRIPTION:Party of " + reservation.getPartySize() + ". We look forward to seeing you!",
+                "DESCRIPTION:Party of " + reservation.getPartySize() + ". Your ordering code is " + code
+                        + ". We look forward to seeing you!",
                 "END:VEVENT",
                 "END:VCALENDAR",
                 "");

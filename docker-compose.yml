@@ -24,3 +24,17 @@ services:
       SPRING_DATASOURCE_PASSWORD: restaurant
     ports:
       - "8080:8080"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+
+  manager-app:
+    build: ./manager-app
+    depends_on:
+      - backend
+    ports:
+      - "4300:80"

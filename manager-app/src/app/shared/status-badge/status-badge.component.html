@@ -1,0 +1,7 @@
+    <span
+      *transloco="let t"
+      class="inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold uppercase tracking-wide"
+      [class]="classes()"
+    >
+      {{ t('status.' + status()) }}
+    </span>

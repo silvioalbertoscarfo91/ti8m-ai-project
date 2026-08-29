@@ -98,6 +98,26 @@ class ReservationApiIT extends AbstractPostgresIT {
     }
 
     @Test
+    void issuesAFourDigitCodeThatRoundTripsThroughPostAndGet() {
+        OffsetDateTime slotStart = slot(LocalDate.now(ZONE).plusDays(9), 19, 0);
+        ReservationDto created = client()
+                .post()
+                .uri("/api/reservations")
+                .body(request(2, slotStart, 90))
+                .retrieve()
+                .body(ReservationDto.class);
+
+        assertThat(created.code()).matches("^[0-9]{4}$");
+
+        ReservationDto fetched = client()
+                .get()
+                .uri("/api/reservations/" + created.publicId())
+                .retrieve()
+                .body(ReservationDto.class);
+        assertThat(fetched.code()).isEqualTo(created.code());
+    }
+
+    @Test
     void icsDownloadHasCalendarWithCorrectStart() {
         OffsetDateTime slotStart = slot(LocalDate.now(ZONE).plusDays(7), 19, 0);
         ReservationDto dto = client()

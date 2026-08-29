@@ -1,0 +1,57 @@
+    <ng-container *transloco="let t">
+      <a
+        href="#main"
+        class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-surface"
+      >
+        {{ t('shell.skipToContent') }}
+      </a>
+
+      <header class="border-b border-line bg-surface">
+        <div class="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-3">
+          <span class="text-xl text-ink">{{ t('shell.brand') }}</span>
+
+          <nav class="flex items-center gap-1" [attr.aria-label]="t('shell.primaryNav')">
+            <a
+              routerLink="/reservations"
+              routerLinkActive="border-gold text-ink"
+              class="rounded-md border border-transparent px-3 py-1.5 text-sm text-ink-soft hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+            >
+              {{ t('shell.reservations') }}
+            </a>
+            <a
+              routerLink="/orders"
+              routerLinkActive="border-gold text-ink"
+              class="rounded-md border border-transparent px-3 py-1.5 text-sm text-ink-soft hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+            >
+              {{ t('shell.orders') }}
+            </a>
+          </nav>
+
+          <div class="flex items-center gap-2">
+            <label class="flex items-center gap-1 text-sm">
+              <span class="sr-only">{{ t('shell.language') }}</span>
+              <select
+                [value]="activeLang()"
+                (change)="setLang($event)"
+                class="rounded-md border border-line px-2 py-1 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+              >
+                @for (lang of availableLangs; track lang) {
+                  <option [value]="lang">{{ t('shell.lang.' + lang) }}</option>
+                }
+              </select>
+            </label>
+            <button
+              type="button"
+              (click)="logout()"
+              class="rounded-md border border-line px-3 py-1.5 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+            >
+              {{ t('shell.logout') }}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="main" class="min-h-[calc(100dvh-3.5rem)]">
+        <router-outlet />
+      </main>
+    </ng-container>

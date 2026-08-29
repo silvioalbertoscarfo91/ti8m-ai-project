@@ -18,7 +18,12 @@ export const KNOWN_ERROR_CODES = [
   'INVALID_DURATION',
   'VALIDATION_ERROR',
   'ITEM_UNAVAILABLE',
-  'EMPTY_ORDER'
+  'EMPTY_ORDER',
+  'NO_ACTIVE_RESERVATION',
+  'INVALID_CODE',
+  'RESERVATION_EXPIRED',
+  'RATE_LIMITED',
+  'NOT_FOUND'
 ] as const;
 
 export type KnownErrorCode = (typeof KNOWN_ERROR_CODES)[number];

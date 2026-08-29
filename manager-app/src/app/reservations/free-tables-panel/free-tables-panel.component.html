@@ -1,0 +1,41 @@
+    <section *transloco="let t" class="flex flex-col gap-3 rounded-lg border border-line bg-surface p-4">
+      <button
+        type="button"
+        (click)="toggle()"
+        [attr.aria-expanded]="open()"
+        class="self-start rounded-md border border-line px-3 py-2 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+      >
+        {{ open() ? t('freeTables.hide') : t('freeTables.show') }}
+      </button>
+
+      @if (open()) {
+        @if (loading()) {
+          <p class="text-sm text-ink-soft">{{ t('common.loading') }}</p>
+        } @else if (tables().length === 0) {
+          <p class="text-sm text-ink-soft">{{ t('freeTables.none') }}</p>
+        } @else {
+          <ul class="flex flex-col gap-2">
+            @for (table of tables(); track table.tableId) {
+              <li class="rounded-md border border-line p-3">
+                <div class="font-medium">
+                  {{ t('reservations.tableHeader', {
+                    number: table.tableNumber,
+                    capacity: table.capacity,
+                    area: table.area
+                  }) }}
+                </div>
+                <div class="mt-1 flex flex-wrap gap-2 text-sm text-ink-soft">
+                  @for (gap of table.freeGaps; track gap.from) {
+                    <span class="rounded bg-muted px-2 py-0.5 font-mono">
+                      {{ fmt(gap.from) }}–{{ fmt(gap.to) }}
+                    </span>
+                  } @empty {
+                    <span>{{ t('freeTables.noGaps') }}</span>
+                  }
+                </div>
+              </li>
+            }
+          </ul>
+        }
+      }
+    </section>

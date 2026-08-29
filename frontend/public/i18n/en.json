@@ -74,7 +74,16 @@
       "submitting": "Placing order…",
       "confirmedTitle": "Order placed",
       "orderNumber": "Order #{{id}}",
-      "invoiceTitle": "Invoice preview"
+      "invoiceTitle": "Invoice preview",
+      "session": {
+        "title": "Start ordering",
+        "intro": "Enter your table number and the 4-digit code from your reservation.",
+        "tableLabel": "Table number",
+        "codeLabel": "Reservation code",
+        "codePlaceholder": "4-digit code",
+        "start": "Start ordering",
+        "starting": "Checking…"
+      }
     }
   },
   "order": {
@@ -116,6 +125,8 @@
     "confirmation": {
       "title": "Reservation confirmed",
       "reference": "Reference",
+      "code": "Your ordering code",
+      "codeHint": "Enter this code with your table number to start ordering.",
       "table": "Table {{n}}",
       "guests": "{{n}} guests",
       "ics": "Download calendar (.ics)",
@@ -146,6 +157,11 @@
     "INVALID_DURATION": "That sitting length isn't available for this service.",
     "VALIDATION_ERROR": "Please check the highlighted fields and try again.",
     "ITEM_UNAVAILABLE": "One of your items is no longer available.",
-    "EMPTY_ORDER": "Your order is empty. Add an item to continue."
+    "EMPTY_ORDER": "Your order is empty. Add an item to continue.",
+    "NO_ACTIVE_RESERVATION": "No active reservation found for that table. Please check the table number.",
+    "INVALID_CODE": "That code doesn't match. Please check your 4-digit reservation code.",
+    "RESERVATION_EXPIRED": "Your reservation isn't active right now. Please check with our staff.",
+    "RATE_LIMITED": "Too many attempts. Please wait a few minutes and try again.",
+    "NOT_FOUND": "We couldn't find that reservation."
   }
 }

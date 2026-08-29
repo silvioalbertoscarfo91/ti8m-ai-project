@@ -1,0 +1,17 @@
+    <div *transloco="let t" class="flex flex-col gap-1">
+      <div class="flex flex-wrap gap-2">
+        @for (next of nextStates(); track next) {
+          <button
+            type="button"
+            (click)="advanceTo(next)"
+            [disabled]="busy()"
+            class="rounded-md border border-ink px-3 py-1.5 text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold disabled:opacity-50"
+          >
+            {{ t('orders.advanceTo', { status: t('status.' + next) }) }}
+          </button>
+        }
+      </div>
+      @if (errorKey(); as key) {
+        <p role="alert" class="text-sm text-danger">{{ t(key) }}</p>
+      }
+    </div>

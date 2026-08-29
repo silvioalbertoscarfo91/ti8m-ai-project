@@ -3,6 +3,7 @@ package ch.ti8m.restaurant.reservation;
 import ch.ti8m.restaurant.common.NotFoundException;
 import ch.ti8m.restaurant.table.RestaurantTable;
 import ch.ti8m.restaurant.table.RestaurantTableRepository;
+import java.security.SecureRandom;
 import java.sql.Timestamp;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -26,6 +27,8 @@ public class ReservationService {
     private final TableAssigner tableAssigner;
     private final IcsBuilder icsBuilder;
     private final JdbcTemplate jdbc;
+
+    private static final SecureRandom RANDOM = new SecureRandom();
 
     public ReservationService(
             RestaurantTableRepository tableRepository,
@@ -72,6 +75,7 @@ public class ReservationService {
                 .map(ReservationWindow::tableId)
                 .collect(Collectors.toCollection(HashSet::new));
 
+        String code = generateCode();
         boolean raced = false;
         while (true) {
             Optional<RestaurantTable> chosen = tableAssigner.pickTable(tables, request.partySize(), occupied);
@@ -81,8 +85,8 @@ public class ReservationService {
             RestaurantTable table = chosen.get();
             UUID publicId = UUID.randomUUID();
             try {
-                Long id = insert(request, publicId, table.getId(), slotStart);
-                return buildDto(id, publicId, request, table, slotStart);
+                Long id = insert(request, publicId, table.getId(), slotStart, code);
+                return buildDto(id, publicId, request, table, slotStart, code);
             } catch (DataIntegrityViolationException conflict) {
                 // The exclusion constraint rejected this table (a concurrent booking won the race);
                 // mark it occupied and try the next fitting table.
@@ -103,13 +107,14 @@ public class ReservationService {
                 .orElseThrow(notFound(publicId));
     }
 
-    private Long insert(CreateReservationRequest request, UUID publicId, Long tableId, Instant slotStart) {
+    private Long insert(
+            CreateReservationRequest request, UUID publicId, Long tableId, Instant slotStart, String code) {
         return jdbc.queryForObject(
                 """
                 INSERT INTO reservation
                     (public_id, first_name, last_name, email, phone_country_code, phone_number,
-                     party_size, table_id, service_period, reserved_at, duration_minutes, status)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'CONFIRMED')
+                     party_size, table_id, service_period, reserved_at, duration_minutes, code, status)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'CONFIRMED')
                 RETURNING id
                 """,
                 Long.class,
@@ -123,11 +128,21 @@ public class ReservationService {
                 tableId,
                 request.service().name(),
                 Timestamp.from(slotStart),
-                request.durationMinutes());
+                request.durationMinutes(),
+                code);
+    }
+
+    private static String generateCode() {
+        return String.format("%04d", RANDOM.nextInt(10_000));
     }
 
     private static ReservationDto buildDto(
-            Long id, UUID publicId, CreateReservationRequest request, RestaurantTable table, Instant slotStart) {
+            Long id,
+            UUID publicId,
+            CreateReservationRequest request,
+            RestaurantTable table,
+            Instant slotStart,
+            String code) {
         return new ReservationDto(
                 id,
                 publicId.toString(),
@@ -141,6 +156,7 @@ public class ReservationService {
                 slotStart.atZone(AvailabilityEngine.ZONE).toOffsetDateTime(),
                 request.durationMinutes(),
                 table.getNumber(),
+                code,
                 "CONFIRMED");
     }
 

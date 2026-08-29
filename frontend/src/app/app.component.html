@@ -1,0 +1,11 @@
+    <a
+      *transloco="let t"
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-ink focus:px-3 focus:py-2 focus:text-white"
+    >
+      {{ t('header.skipToContent') }}
+    </a>
+    <app-header />
+    <main id="main" class="min-h-[calc(100dvh-4rem)]">
+      <router-outlet />
+    </main>

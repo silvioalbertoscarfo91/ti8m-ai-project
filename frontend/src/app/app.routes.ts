@@ -3,23 +3,24 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   {
     path: '',
-    loadComponent: () => import('./pages/landing').then((m) => m.Landing)
+    loadComponent: () => import('./pages/landing/landing.component').then((m) => m.LandingComponent)
   },
   {
     path: 'reserve',
-    loadComponent: () => import('./pages/reserve').then((m) => m.Reserve)
+    loadComponent: () => import('./pages/reserve/reserve.component').then((m) => m.ReserveComponent)
   },
   {
     path: 'reserve/:publicId',
-    loadComponent: () => import('./pages/reservation-view').then((m) => m.ReservationView)
+    loadComponent: () =>
+      import('./pages/reservation-view/reservation-view.component').then((m) => m.ReservationViewComponent)
   },
   {
     path: 'menu',
-    loadComponent: () => import('./pages/menu').then((m) => m.Menu)
+    loadComponent: () => import('./pages/menu/menu.component').then((m) => m.MenuComponent)
   },
   {
     path: 'order',
-    loadComponent: () => import('./pages/order').then((m) => m.Order)
+    loadComponent: () => import('./pages/order/order.component').then((m) => m.OrderComponent)
   },
   { path: '**', redirectTo: '' }
 ];

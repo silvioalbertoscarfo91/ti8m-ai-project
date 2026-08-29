@@ -1,0 +1,50 @@
+    <article
+      *transloco="let t"
+      class="flex flex-col gap-3 rounded-lg border border-line bg-surface p-4"
+    >
+      <header class="flex items-start justify-between gap-2">
+        <div>
+          <h3 class="text-lg">{{ t('orders.table', { number: order().tableNumber }) }}</h3>
+          <p class="text-xs text-ink-soft">{{ t('orders.placedAt', { at: order().placedAt }) }}</p>
+        </div>
+        <app-status-badge [status]="order().status" />
+      </header>
+
+      @if (order().reservation; as ref) {
+        <p class="text-sm text-ink-soft">
+          {{ t('orders.reservationRef', { name: ref.name, code: ref.code }) }}
+        </p>
+      }
+
+      <ul class="flex flex-col gap-1 text-sm">
+        @for (line of order().lines; track line.dishName) {
+          <li class="flex justify-between gap-2">
+            <span>{{ line.quantity }}× {{ line.dishName }}</span>
+            <span class="font-mono">{{ chf(line.lineTotalCents) }}</span>
+          </li>
+        }
+      </ul>
+
+      <dl class="flex flex-col gap-0.5 border-t border-line pt-2 text-sm">
+        <div class="flex justify-between">
+          <dt class="text-ink-soft">{{ t('orders.net') }}</dt>
+          <dd class="font-mono">{{ chf(order().netCents) }}</dd>
+        </div>
+        <div class="flex justify-between">
+          <dt class="text-ink-soft">{{ t('orders.vat') }}</dt>
+          <dd class="font-mono">{{ chf(order().vatCents) }}</dd>
+        </div>
+        <div class="flex justify-between font-semibold">
+          <dt>{{ t('orders.total') }}</dt>
+          <dd class="font-mono">{{ chf(order().totalCents) }}</dd>
+        </div>
+      </dl>
+
+      @if (order().notes; as notes) {
+        <p class="rounded-md bg-muted px-3 py-2 text-sm">
+          {{ t('orders.notes', { notes: notes }) }}
+        </p>
+      }
+
+      <app-order-status-control [order]="order()" (advance)="advance.emit($event)" />
+    </article>

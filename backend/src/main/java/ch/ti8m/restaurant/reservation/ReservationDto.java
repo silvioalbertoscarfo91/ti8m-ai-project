@@ -18,6 +18,7 @@ public record ReservationDto(
                 OffsetDateTime slotStart,
         int durationMinutes,
         int tableNumber,
+        String code,
         String status) {
 
     public static ReservationDto from(Reservation reservation) {
@@ -34,6 +35,7 @@ public record ReservationDto(
                 reservation.getReservedAt().atZone(AvailabilityEngine.ZONE).toOffsetDateTime(),
                 reservation.getDurationMinutes(),
                 reservation.getTable().getNumber(),
+                reservation.getCode(),
                 reservation.getStatus());
     }
 }

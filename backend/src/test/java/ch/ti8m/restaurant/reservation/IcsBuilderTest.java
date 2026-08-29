@@ -23,6 +23,7 @@ class IcsBuilderTest {
         Reservation r = new Reservation();
         r.setPublicId(UUID.fromString("11111111-1111-1111-1111-111111111111"));
         r.setTable(table);
+        r.setCode("0042");
         r.setPartySize(4);
         r.setDurationMinutes(durationMinutes);
         r.setReservedAt(
@@ -39,5 +40,14 @@ class IcsBuilderTest {
         assertThat(ics).contains("DTSTART:20270522T170000Z");
         assertThat(ics).contains("DTEND:20270522T183000Z");
         assertThat(ics).contains("UID:11111111-1111-1111-1111-111111111111@nido");
+    }
+
+    @Test
+    void includesTheCodeInSummaryAndDescription() {
+        String ics = builder.build(reservation(19, 0, 90));
+        long linesWithCode = ics.lines()
+                .filter(line -> (line.startsWith("SUMMARY:") || line.startsWith("DESCRIPTION:")) && line.contains("0042"))
+                .count();
+        assertThat(linesWithCode).isEqualTo(2);
     }
 }
